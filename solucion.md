@@ -14,8 +14,10 @@ Todos los resultados se convierten a Markdown y se resumen en un informe compara
 
 ## 1) Preparar entorno
 
+Recomendado: `Python 3.11` (LlamaParse no funciona correctamente con Python 3.9 en este ejercicio).
+
 ```bash
-python3 -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
@@ -43,6 +45,14 @@ LLAMA_CLOUD_API_KEY=tu_clave_real
 ```bash
 python scripts/generate_documents.py
 ```
+
+Genera:
+
+- `documents/01_informe_tecnico.pdf`
+- `documents/02_factura_compleja.pdf`
+- `documents/03_documento_escaneado.pdf`
+- `documents/03_documento_escaneado.png`
+- `documents/04_boe_simulado.pdf`
 
 ## 4) Ejecutar extractores
 
@@ -106,6 +116,7 @@ outputs/
 ```txt
 python-dotenv
 requests
+urllib3<2; python_version < "3.10"
 reportlab
 matplotlib
 pillow
@@ -270,7 +281,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.lib.units import cm
 from reportlab.platypus import Image as RLImage
-from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 from reportlab.pdfgen import canvas
 
 BASE_DIR = Path(__file__).resolve().parents[1]
@@ -451,6 +462,202 @@ def create_invoice_pdf(path: Path) -> None:
     doc.build(story)
 
 
+def create_boe_pdf(path: Path) -> None:
+    styles = getSampleStyleSheet()
+    doc = SimpleDocTemplate(str(path), pagesize=A4, topMargin=1.8 * cm, bottomMargin=1.5 * cm)
+
+    story = []
+    story.append(Paragraph("BOLETÍN OFICIAL DEL ESTADO", styles["Title"]))
+    story.append(Paragraph("Núm. 79 - Lunes 23 de marzo de 2026", styles["Heading3"]))
+    story.append(Spacer(1, 0.3 * cm))
+    story.append(
+        Paragraph(
+            "Sección I. Disposiciones Generales",
+            styles["Heading2"],
+        )
+    )
+    story.append(
+        Paragraph(
+            "MINISTERIO DE TRANSFORMACIÓN DIGITAL Y FUNCIÓN PÚBLICA",
+            styles["Heading3"],
+        )
+    )
+    story.append(Spacer(1, 0.2 * cm))
+    story.append(
+        Paragraph(
+            "<b>Real Decreto 214/2026</b>, de 22 de marzo, por el que se establecen medidas para la "
+            "normalización de expedientes electrónicos y su trazabilidad documental.",
+            styles["BodyText"],
+        )
+    )
+    story.append(Spacer(1, 0.35 * cm))
+    story.append(
+        Paragraph(
+            "EXPOSICIÓN DE MOTIVOS",
+            styles["Heading3"],
+        )
+    )
+    story.append(
+        Paragraph(
+            "I. El incremento de tramitaciones digitales exige un marco común para la captura, validación y "
+            "conservación de documentos administrativos. II. Esta norma define principios mínimos de "
+            "interoperabilidad entre organismos y proveedores tecnológicos. III. Se incorporan reglas de "
+            "accesibilidad, seguridad y auditoría para expedientes con información estructurada y no estructurada.",
+            styles["BodyText"],
+        )
+    )
+    story.append(PageBreak())
+
+    story.append(Paragraph("ÍNDICE", styles["Title"]))
+    story.append(Spacer(1, 0.25 * cm))
+    index_rows = [
+        ["Apartado", "Página"],
+        ["Preámbulo", "1"],
+        ["Capítulo I. Disposiciones generales", "2"],
+        ["Artículo 1. Objeto y ámbito de aplicación", "2"],
+        ["Artículo 2. Definiciones", "2"],
+        ["Capítulo II. Requisitos técnicos", "3"],
+        ["Artículo 3. Metadatos mínimos obligatorios", "3"],
+        ["Artículo 4. Formatos de intercambio", "3"],
+        ["Capítulo III. Régimen de cumplimiento", "4"],
+        ["Disposición adicional única", "4"],
+        ["Disposición final primera", "4"],
+        ["Anexo I. Lista de verificación", "5"],
+    ]
+    index_table = Table(index_rows, colWidths=[13.8 * cm, 2.2 * cm])
+    index_table.setStyle(
+        TableStyle(
+            [
+                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1D3557")),
+                ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+                ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                ("GRID", (0, 0), (-1, -1), 0.4, colors.grey),
+                ("ALIGN", (1, 1), (1, -1), "RIGHT"),
+                ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.whitesmoke, colors.HexColor("#F8F9FB")]),
+            ]
+        )
+    )
+    story.append(index_table)
+    story.append(PageBreak())
+
+    story.append(Paragraph("CAPÍTULO I - Disposiciones generales", styles["Heading2"]))
+    story.append(Spacer(1, 0.1 * cm))
+    story.append(Paragraph("Artículo 1. Objeto y ámbito de aplicación.", styles["Heading3"]))
+    story.append(
+        Paragraph(
+            "1. Este real decreto tiene por objeto establecer los requisitos mínimos de gestión documental "
+            "electrónica para las entidades del sector público estatal.",
+            styles["BodyText"],
+        )
+    )
+    story.append(
+        Paragraph(
+            "2. Será de aplicación a expedientes administrativos con documentos PDF, imagen, ofimática y "
+            "formatos estructurados interoperables.",
+            styles["BodyText"],
+        )
+    )
+    story.append(Paragraph("Artículo 2. Definiciones.", styles["Heading3"]))
+    story.append(
+        Paragraph(
+            "A efectos de esta norma se entenderá por:",
+            styles["BodyText"],
+        )
+    )
+    story.append(Paragraph("a) Documento fuente: fichero original aportado o generado.", styles["BodyText"]))
+    story.append(
+        Paragraph("b) Evidencia de captura: conjunto de metadatos que describen origen, fecha y proceso.", styles["BodyText"])
+    )
+    story.append(Paragraph("c) Registro de auditoría: traza cronológica de operaciones sobre el expediente.", styles["BodyText"]))
+    story.append(Spacer(1, 0.2 * cm))
+
+    story.append(Paragraph("CAPÍTULO II - Requisitos técnicos", styles["Heading2"]))
+    story.append(Paragraph("Artículo 3. Metadatos mínimos obligatorios.", styles["Heading3"]))
+    story.append(
+        Paragraph(
+            "Toda unidad documental deberá incluir, al menos, los metadatos siguientes:",
+            styles["BodyText"],
+        )
+    )
+    story.append(Paragraph("1. Identificador único del expediente.", styles["BodyText"]))
+    story.append(Paragraph("2. Fecha y hora de incorporación.", styles["BodyText"]))
+    story.append(Paragraph("3. Organismo responsable y unidad tramitadora.", styles["BodyText"]))
+    story.append(Paragraph("4. Nivel de clasificación y política de conservación.", styles["BodyText"]))
+    story.append(Paragraph("5. Huella digital del contenido y algoritmo empleado.", styles["BodyText"]))
+
+    story.append(Paragraph("Artículo 4. Formatos de intercambio.", styles["Heading3"]))
+    story.append(
+        Paragraph(
+            "Los sistemas deberán aceptar, como mínimo, los siguientes formatos y reglas de validación:",
+            styles["BodyText"],
+        )
+    )
+    format_rows = [
+        ["Formato", "Uso principal", "Validación mínima"],
+        ["PDF/A", "Documentación administrativa", "Firma y metadatos XMP"],
+        ["PNG/JPEG", "Evidencia visual", "Resolución >= 300 ppp"],
+        ["XML/JSON", "Intercambio estructurado", "Esquema versionado"],
+        ["CSV", "Listados tabulares", "Codificación UTF-8"],
+    ]
+    format_table = Table(format_rows, colWidths=[3.0 * cm, 7.0 * cm, 6.0 * cm])
+    format_table.setStyle(
+        TableStyle(
+            [
+                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#264653")),
+                ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+                ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+                ("GRID", (0, 0), (-1, -1), 0.4, colors.grey),
+                ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.whitesmoke, colors.HexColor("#F6FAFB")]),
+            ]
+        )
+    )
+    story.append(format_table)
+    story.append(PageBreak())
+
+    story.append(Paragraph("CAPÍTULO III - Régimen de cumplimiento", styles["Heading2"]))
+    story.append(Paragraph("Artículo 5. Control interno y auditoría.", styles["Heading3"]))
+    story.append(
+        Paragraph(
+            "1. Los órganos competentes realizarán auditorías semestrales sobre una muestra representativa de expedientes.",
+            styles["BodyText"],
+        )
+    )
+    story.append(
+        Paragraph(
+            "2. Los incumplimientos se clasificarán en leves, graves y muy graves según el impacto en trazabilidad y acceso.",
+            styles["BodyText"],
+        )
+    )
+    story.append(Paragraph("3. El plan de remediación incluirá responsables, plazo y evidencia de cierre.", styles["BodyText"]))
+
+    story.append(Paragraph("Disposición adicional única. Capacitación.", styles["Heading3"]))
+    story.append(
+        Paragraph(
+            "Las unidades de gestión documental promoverán formación anual obligatoria en materias de archivo electrónico, "
+            "protección de datos y calidad de captura OCR.",
+            styles["BodyText"],
+        )
+    )
+
+    story.append(Paragraph("Disposición final primera. Entrada en vigor.", styles["Heading3"]))
+    story.append(
+        Paragraph(
+            "El presente real decreto entrará en vigor el día 1 de junio de 2026.",
+            styles["BodyText"],
+        )
+    )
+    story.append(Spacer(1, 0.3 * cm))
+    story.append(Paragraph("ANEXO I - Lista de verificación de expediente digital", styles["Heading2"]))
+    story.append(Paragraph("Checklist operativo:", styles["BodyText"]))
+    story.append(Paragraph("- Verificar presencia de índice documental.", styles["BodyText"]))
+    story.append(Paragraph("- Confirmar firma o sello electrónico cuando proceda.", styles["BodyText"]))
+    story.append(Paragraph("- Validar legibilidad de tablas y anexos escaneados.", styles["BodyText"]))
+    story.append(Paragraph("- Comprobar coherencia de fechas y numeración de páginas.", styles["BodyText"]))
+    story.append(Paragraph("- Registrar incidencia y acción correctiva en auditoría.", styles["BodyText"]))
+
+    doc.build(story)
+
+
 def create_scanned_image(path: Path) -> None:
     width, height = 1800, 2550
     img = Image.new("RGB", (width, height), "#F9F8F4")
@@ -543,10 +750,12 @@ def main() -> None:
     invoice_pdf = DOCUMENTS_DIR / "02_factura_compleja.pdf"
     scanned_png = DOCUMENTS_DIR / "03_documento_escaneado.png"
     scanned_pdf = DOCUMENTS_DIR / "03_documento_escaneado.pdf"
+    boe_pdf = DOCUMENTS_DIR / "04_boe_simulado.pdf"
 
     build_chart(chart_path)
     create_report_pdf(report_pdf, chart_path)
     create_invoice_pdf(invoice_pdf)
+    create_boe_pdf(boe_pdf)
     create_scanned_image(scanned_png)
     image_to_pdf(scanned_png, scanned_pdf)
 
@@ -555,6 +764,7 @@ def main() -> None:
     print(f"- {invoice_pdf}")
     print(f"- {scanned_png}")
     print(f"- {scanned_pdf}")
+    print(f"- {boe_pdf}")
 
 
 if __name__ == "__main__":
@@ -813,6 +1023,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import sys
 import tempfile
 import time
 from pathlib import Path
@@ -832,6 +1043,17 @@ from common import (
     output_metrics_path,
     write_markdown,
 )
+
+MIN_PYTHON = (3, 10)
+
+if sys.version_info < MIN_PYTHON:
+    required = ".".join(str(v) for v in MIN_PYTHON)
+    found = f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}"
+    raise SystemExit(
+        "LlamaParse requiere Python >= "
+        f"{required}. Versión detectada: {found}. "
+        "Recrea el entorno con Python 3.11 (recomendado)."
+    )
 
 
 try:
