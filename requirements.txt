@@ -1,0 +1,10 @@
+python-dotenv
+requests
+reportlab
+matplotlib
+pillow
+pymupdf
+pypdf
+easyocr
+docling
+llama-parse
