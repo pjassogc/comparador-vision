@@ -21,7 +21,7 @@ Todos generan salida Markdown en `outputs/`.
 
 No se incluyen scripts de generación de documentos ni orquestadores.
 
-## 1) Preparar entorno
+## 1) Preparar entorno linux
 
 ```bash
 python3.12 -m venv .venv
@@ -29,6 +29,19 @@ source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
 ```
+## Preparar entonrno Windows
+
+# 1. Crear entorno virtual
+py -m venv .venv
+
+# 2. Activar entorno
+.\.venv\Scripts\Activate.ps1
+
+# 3. Instalar dependencias
+pip install -r requirements.txt
+
+# 4. Copiar .env
+copy .env.example .env
 
 ## 2) Configurar variables
 
@@ -728,3 +741,6 @@ if __name__ == "__main__":
 ```bash
 python3 -m py_compile scripts/common.py scripts/run_easyocr.py scripts/run_docling.py scripts/run_llamaparse.py
 ```
+
+### windows
+python -m py_compile Scripts/common.py Scripts/run_easyocr.py Scripts/run_docling.py Scripts/run_llamaparse.py
