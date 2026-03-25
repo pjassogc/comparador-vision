@@ -1,0 +1,5 @@
+{"tool": "easyocr", "input_file": "01_informe_tecnico.pdf", "elapsed_seconds": 19.867, "pages": 1, "credits_estimated": 0.0}
+{"tool": "easyocr", "input_file": "02_factura_compleja.pdf", "elapsed_seconds": 17.339, "pages": 1, "credits_estimated": 0.0}
+{"tool": "easyocr", "input_file": "03_documento_escaneado.pdf", "elapsed_seconds": 15.671, "pages": 1, "credits_estimated": 0.0}
+{"tool": "easyocr", "input_file": "03_documento_escaneado.png", "elapsed_seconds": 39.721, "pages": 1, "credits_estimated": 0.0}
+{"tool": "easyocr", "input_file": "04_boe_simulado.pdf", "elapsed_seconds": 100.75, "pages": 4, "credits_estimated": 0.0}

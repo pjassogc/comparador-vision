@@ -1,0 +1,5 @@
+{"tool": "docling", "input_file": "01_informe_tecnico.pdf", "elapsed_seconds": 4.548, "pages": 1, "credits_estimated": 0.0}
+{"tool": "docling", "input_file": "02_factura_compleja.pdf", "elapsed_seconds": 2.525, "pages": 1, "credits_estimated": 0.0}
+{"tool": "docling", "input_file": "03_documento_escaneado.pdf", "elapsed_seconds": 4.175, "pages": 1, "credits_estimated": 0.0}
+{"tool": "docling", "input_file": "03_documento_escaneado.png", "elapsed_seconds": 10.495, "pages": 1, "credits_estimated": 0.0}
+{"tool": "docling", "input_file": "04_boe_simulado.pdf", "elapsed_seconds": 8.192, "pages": 4, "credits_estimated": 0.0}
